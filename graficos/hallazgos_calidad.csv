@@ -1,0 +1,21 @@
+﻿sección,hallazgo,cantidad,% de la base,tratamiento sugerido
+Errores,Filas duplicadas,0,0.0,Eliminar con drop_duplicates()
+Errores,Producto repetido en la misma sucursal,0,0.0,Quedarse con un registro por sucursal y producto
+Errores,Declaran EAN (ean = 1) pero el código es interno (empieza con 2),23341,1.81,Tratarlos como código propio: no sirven para cruzar con otras fuentes
+Errores,Precio de lista <= 0,0,0.0,Descartar la fila
+Errores,Precio de referencia <= 0,0,0.0,Recalcular desde el precio de lista
+Errores,Cantidad de presentación <= 0,0,0.0,Revisar el producto
+Errores,Cantidad de referencia <= 0,1769,0.14,Eliminar la fila: el precio de referencia queda absurdo
+Errores,Precio de promo 1 mayor al de lista,14,0.0,Tratar la promoción como nula
+Errores,Promo 1 con precio sin leyenda (o al revés),0,0.0,Descartar la promoción incompleta
+Errores,"Marca ""S/D"" (faltante disfrazado)",134553,10.44,Reemplazar por NaN y tratarlo como faltante (sección 6)
+Errores,"Gramos y mililitros con distintas bases (GRS y GR1 cada 100 g, ML cada 100 ml, ML1 cada 10 ml)",38503,2.99,No unificar los códigos: cada uno da el precio para otra cantidad
+Errores (sucursales),Provincia que no es un código ISO válido,0,0.0,Corregir a mano
+Errores (sucursales),Coordenadas nulas,0,0.0,Corregir a mano
+Errores (sucursales),Coordenadas fuera de Argentina,0,0.0,Corregir a mano
+Outliers,Precio de lista fuera de 3·IQR (escala log),3842,0.3,Revisar: casi todos son productos caros reales
+Outliers,"Precio $9.999.999 o $1 (ítems que no son productos: expositores, reparaciones)",105,0.01,Eliminar: no son productos a la venta
+Outliers,Precio más de 3 veces o menos de un tercio de la mediana del producto,33,0.0,Revisar a mano: probable error de carga
+Faltantes,Promo 2 vacía (estructural),1289393,100.0,Eliminar las columnas
+Faltantes,Promo 1 sin dato (estructural: no hay promoción),1183493,91.79,No imputar: crear tiene_promo
+Faltantes,"Marca ""S/D"" (MAR)",134553,10.44,"Categoría ""sin marca"""
